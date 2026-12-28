@@ -1,0 +1,125 @@
+================================================================================================
+文件      : <repo>\out\MiniPlay_baseline.exe
+大小      : 26112 B    SHA256: 2203a383850cd16dc5798095e117cf490f0315699d9e198f6251044d9aa05ef0
+格式      : PE32+ x86-64 subsystem=2 节=9 导入DLL=6
+map       : <repo>\out\twin_baseline.map
+孪生 exe  : <repo>\out\twin_baseline.exe（只为取符号名与函数序列，不是本文件的构建）
+------------------------------------------------------------------------------------------------
+类别             字节     占比 依据
+我的代码         7520   28.80%  实测
+CRT              7392   28.31%  实测
+标准库              0    0.00%  -
+异常与安全       1324    5.07%  实测
+资源                0    0.00%  -
+未知             9876   37.82%  实测
+合计            26112  100.00%
+------------------------------------------------------------------------------------------------
+按节：
+  <header>   未知=752
+  <gap>      未知=272
+  .text      我的代码=6048, CRT=6288, 未知=976
+  .data      我的代码=16, CRT=208, 未知=288
+  .rdata     我的代码=1456, CRT=880, 未知=1760
+  .pdata     异常与安全=732, 未知=292
+  .xdata     异常与安全=592, 未知=432
+  .idata     未知=4096
+  .tls       CRT=16, 未知=496
+  .reloc     未知=512
+------------------------------------------------------------------------------------------------
+未知的构成（逐条列清，不是黑箱）：
+      3668 B  导入表 + IAT（链接器/汇编器生成）
+      2552 B  节尾对齐填充
+      1944 B  节内空隙（map 未覆盖）
+       752 B  PE 头 + 节表
+       272 B  节间对齐空隙
+       112 B  基址重定位表（链接器生成）
+        64 B  未识别静态库 libgcc.a(_chkstk_ms.o)
+        40 B  节内对齐填充（*fill*）
+         8 B  系统API导入桩 libwinmm.a(libwinmms00065.o)
+         8 B  系统API导入桩 libshell32.a(libshell32s00351.o)
+         8 B  系统API导入桩 libshell32.a(libshell32s00010.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00928.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00916.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00910.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00849.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00798.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00739.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00720.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00709.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00666.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00664.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00588.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00578.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00390.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00319.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00187.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00178.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00175.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00165.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00116.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00112.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00108.o)
+         8 B  系统API导入桩 libuser32.a(libuser32s00011.o)
+         8 B  系统API导入桩 libgdi32.a(libgdi32s00387.o)
+         8 B  系统API导入桩 libgdi32.a(libgdi32s00055.o)
+         8 B  系统API导入桩 libgdi32.a(libgdi32s00041.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01614.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01608.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01588.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01535.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01533.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01485.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01449.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01433.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01223.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01201.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01064.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01030.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01019.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s01012.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00944.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00918.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00765.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00730.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00727.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00721.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00669.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00648.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00626.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00619.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00503.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00458.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00333.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00295.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00239.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00223.o)
+         8 B  系统API导入桩 libkernel32.a(libkernel32s00151.o)
+------------------------------------------------------------------------------------------------
+我没写但存在的符号（实测：导入表）
+  GDI32.dll                     3 个  CreateBitmap, CreateDIBSection, DeleteObject
+  KERNEL32.dll                 31 个  CloseHandle, CreateFileW, CreateMutexW, DeleteCriticalSection, EnterCriticalSection, FreeLibrary, GetCommandLineW, GetFileAttributesW, GetFileSize, GetLastError, GetModuleFileNameW, GetPrivateProfileIntW, GetPrivateProfileStringW, GetProcAddress, GetStartupInfoA, InitializeCriticalSection, IsDBCSLeadByte, LeaveCriticalSection, LoadLibraryW, LocalFree, MultiByteToWideChar, ReadFile, ReleaseMutex, SetUnhandledExceptionFilter, Sleep, TlsGetValue, VirtualProtect, VirtualQuery, WideCharToMultiByte, WriteFile, WritePrivateProfileStringW
+  msvcrt.dll                   34 个  __C_specific_handler, __getmainargs, __initenv, __iob_func, __set_app_type, __setusermatherr, _acmdln, _amsg_exit, _cexit, _commode, _fmode, _initterm, _snwprintf, _wcsicmp, _wtoi64, abort, atexit, calloc, exit, fflush, fprintf, free, malloc, memcpy, setvbuf, signal, strlen, strncmp, vfprintf, wcschr, wcscpy, wcslen, wcsncpy, wcsrchr
+  SHELL32.dll                   2 个  CommandLineToArgvW, Shell_NotifyIconW
+  USER32.dll                   22 个  AppendMenuW, CreateIconIndirect, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, DestroyWindow, DispatchMessageW, GetCursorPos, GetMessageW, KillTimer, LoadIconW, PostMessageA, PostQuitMessage, RegisterClassExW, RegisterHotKey, RegisterWindowMessageW, SetForegroundWindow, SetTimer, TrackPopupMenu, TranslateMessage, UnregisterHotKey
+  WINMM.dll                     1 个  mciSendStringW
+------------------------------------------------------------------------------------------------
+库函数账（孪生：.pdata 起止 + 符号表 + map 归属，按字节降序）
+     1016 B  __tmainCRTStartup                crt2.o
+      928 B  _pei386_runtime_relocator        libmingw32.a(lib64_libmingw32_a-pseudo-reloc.o)
+      411 B  ?                                libmingw32.a(lib64_libmingw32_a-crt_handler.o)
+      401 B  _gnu_exception_handler           libmingw32.a(lib64_libmingw32_a-crt_handler.o)
+      354 B  mark_section_writable            libmingw32.a(lib64_libmingw32_a-pseudo-reloc.o)
+      248 B  ?                                libmingw32.a(lib64_libmingw32_a-merr.o)
+      242 B  __mingw_TLScallback              libmingw32.a(lib64_libmingw32_a-tlsthrd.o)
+      211 B  main                             ?
+      184 B  __mingw_enum_import_library_names libmingw32.a(lib64_libmingw32_a-pesect.o)
+      150 B  ___w64_mingwthr_add_key_dtor     libmingw32.a(lib64_libmingw32_a-tlsthrd.o)
+      150 B  _FindPESectionByName             libmingw32.a(lib64_libmingw32_a-pesect.o)
+      145 B  ___w64_mingwthr_remove_key_dtor  libmingw32.a(lib64_libmingw32_a-tlsthrd.o)
+      129 B  _IsNonwritableInCurrentImage     libmingw32.a(lib64_libmingw32_a-pesect.o)
+      123 B  __dyn_tls_init                   libmingw32.a(lib64_libmingw32_a-tlssup.o)
+      114 B  __do_global_ctors                libmingw32.a(lib64_libmingw32_a-gccmain.o)
+  库函数共 48 个 / 5902 B
+------------------------------------------------------------------------------------------------
+口径：.text：map 与本 exe 字节数一致(13312)，按地址落位（实测）；.data：map 与本 exe 字节数一致(512)，按地址落位（实测）；.rdata：map 与本 exe 字节数一致(4096)，按地址落位（实测）
+

@@ -1,0 +1,47 @@
+================================================================================================
+文件      : <repo>\out\MiniPlay_13k.exe
+大小      : 13312 B    SHA256: 171ff97d6a55a49e508c3d2364bfac47bddae1a9e3852391f4a50c7d4203a773
+格式      : PE32+ x86-64 subsystem=2 节=7 导入DLL=6
+map       : <repo>\out\twin_freestanding.map
+孪生 exe  : <repo>\out\twin_freestanding.exe（只为取符号名与函数序列，不是本文件的构建）
+------------------------------------------------------------------------------------------------
+类别             字节     占比 依据
+我的代码         7520   56.49%  实测
+CRT                64    0.48%  实测
+标准库              0    0.00%  -
+异常与安全        332    2.49%  实测
+资源                0    0.00%  -
+未知             5396   40.53%  实测
+合计            13312  100.00%
+------------------------------------------------------------------------------------------------
+按节：
+  <header>   未知=672
+  <gap>      未知=352
+  .text      我的代码=6048, CRT=64, 未知=544
+  .data      我的代码=16, 未知=496
+  .rdata     我的代码=1456, 未知=80
+  .pdata     异常与安全=156, 未知=356
+  .xdata     异常与安全=176, 未知=336
+  .idata     未知=2560
+------------------------------------------------------------------------------------------------
+未知的构成（逐条列清，不是黑箱）：
+      2484 B  导入表 + IAT（链接器/汇编器生成）
+      1792 B  节尾对齐填充
+       672 B  PE 头 + 节表
+       352 B  节间对齐空隙
+        64 B  未识别静态库 libgcc.a(_chkstk_ms.o)
+        32 B  节内空隙（map 未覆盖）
+------------------------------------------------------------------------------------------------
+我没写但存在的符号（实测：导入表）
+  GDI32.dll                     3 个  CreateBitmap, CreateDIBSection, DeleteObject
+  KERNEL32.dll                 20 个  CloseHandle, CreateFileW, CreateMutexW, FreeLibrary, GetCommandLineW, GetFileAttributesW, GetFileSize, GetLastError, GetModuleFileNameW, GetPrivateProfileIntW, GetPrivateProfileStringW, GetProcAddress, LoadLibraryW, LocalFree, MultiByteToWideChar, ReadFile, ReleaseMutex, WideCharToMultiByte, WriteFile, WritePrivateProfileStringW
+  msvcrt.dll                   11 个  _snwprintf, _wcsicmp, _wtoi64, free, malloc, strlen, wcschr, wcscpy, wcslen, wcsncpy, wcsrchr
+  SHELL32.dll                   2 个  CommandLineToArgvW, Shell_NotifyIconW
+  USER32.dll                   22 个  AppendMenuW, CreateIconIndirect, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, DestroyWindow, DispatchMessageW, GetCursorPos, GetMessageW, KillTimer, LoadIconW, PostMessageA, PostQuitMessage, RegisterClassExW, RegisterHotKey, RegisterWindowMessageW, SetForegroundWindow, SetTimer, TrackPopupMenu, TranslateMessage, UnregisterHotKey
+  WINMM.dll                     1 个  mciSendStringW
+------------------------------------------------------------------------------------------------
+库函数账（孪生：.pdata 起止 + 符号表 + map 归属，按字节降序）
+  库函数共 0 个 / 0 B
+------------------------------------------------------------------------------------------------
+口径：.text：map 与本 exe 字节数一致(6656)，按地址落位（实测）；.data：map 与本 exe 字节数一致(512)，按地址落位（实测）；.rdata：map 与本 exe 字节数一致(1536)，按地址落位（实测）
+

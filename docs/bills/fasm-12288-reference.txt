@@ -1,0 +1,35 @@
+================================================================================================
+文件      : <fasm build>
+大小      : 12288 B    SHA256: 3b4eaf382fe3f08a27e477867f53461c656c46d0336da553c08a55aa3b45ea47
+格式      : PE32 i386 subsystem=2 节=4 导入DLL=5
+声明      : --all-user，数据/代码节内容按手写汇编计
+------------------------------------------------------------------------------------------------
+类别             字节     占比 依据
+我的代码         9006   73.29%  实测
+CRT                 0    0.00%  -
+标准库              0    0.00%  -
+异常与安全          0    0.00%  -
+资源                0    0.00%  -
+未知             3282   26.71%  实测
+合计            12288  100.00%
+------------------------------------------------------------------------------------------------
+按节：
+  <header>   未知=536
+  <gap>      未知=488
+  .data      我的代码=3473, 未知=111
+  .code      我的代码=5533, 未知=99
+  .idata     未知=2048
+------------------------------------------------------------------------------------------------
+未知的构成（逐条列清，不是黑箱）：
+      1576 B  导入表 + IAT（链接器/汇编器生成）
+       682 B  节尾对齐填充
+       536 B  PE 头 + 节表
+       488 B  节间对齐空隙
+------------------------------------------------------------------------------------------------
+我没写但存在的符号（实测：导入表）
+  KERNEL32.DLL                 28 个  CloseHandle, CreateFileW, CreateMutexW, ExitProcess, GetCommandLineW, GetFileAttributesW, GetFileSize, GetFullPathNameW, GetLastError, GetModuleFileNameW, GetModuleHandleW, GetPrivateProfileIntW, GetPrivateProfileStringW, GetProcessHeap, GetTickCount, HeapAlloc, HeapFree, LocalFree, lstrcatW, lstrcmpiW, lstrcpyW, lstrcpynW, lstrlenW, MultiByteToWideChar, ReadFile, WideCharToMultiByte, WriteFile, WritePrivateProfileStringW
+  USER32.DLL                   22 个  AppendMenuW, CheckMenuItem, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyMenu, DestroyWindow, DispatchMessageW, GetCursorPos, GetMessageW, KillTimer, LoadIconW, PostMessageW, PostQuitMessage, RegisterClassW, RegisterHotKey, SetForegroundWindow, SetTimer, TrackPopupMenu, TranslateMessage, UnregisterHotKey, wsprintfW
+  SHELL32.DLL                   2 个  CommandLineToArgvW, Shell_NotifyIconW
+  WINMM.DLL                     1 个  mciSendStringW
+  COMDLG32.DLL                  1 个  GetOpenFileNameW
+
