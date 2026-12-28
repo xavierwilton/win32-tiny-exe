@@ -1,0 +1,8 @@
+# 全部文本文件统一以 LF 落盘：源码 SHA256 是复现判据的一部分，
+# 行尾被转换会让 build.ps1 打印的 source SHA256 与 README 记录不符。
+* text=auto eol=lf
+*.ps1 text eol=lf
+*.c text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
